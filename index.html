@@ -46,5 +46,40 @@
             <div class="cat-img" id="p">0</div>
             <div id="op"></div>
         </div>
+        <script>
+            // 計數器初始化
+            let count = 0;
+            // 取得顯示數字的元素
+            const display = document.getElementById('p');
+
+            // 計數器累加函式
+            function increment() {
+                count++;
+                console.log(count);
+                // 更新畫面文字
+                if (display) {
+                    display.textContent = count;
+                }
+            }
+
+            // 建立音效物件
+            const popSound = new Audio('pops/pop1.mp3');
+
+            // 註冊滑鼠按下事件在 #p 元素
+            if (display) {
+                display.addEventListener('mousedown', () => {
+                    // 變更背景為張嘴圖
+                    display.style.backgroundImage = "url('imgs/op.png')";
+                    increment();
+                    // 播放音效
+                    popSound.currentTime = 0;
+                    popSound.play();
+                });
+                // 滑鼠放開事件，還原閉嘴圖
+                display.addEventListener('mouseup', () => {
+                    display.style.backgroundImage = "url('imgs/p.png')";
+                });
+            }
+        </script>
     </body>
 </html>
